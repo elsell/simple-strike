@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
-FROM registry.access.redhat.com/hi/nodejs:24.18.0-builder-1784114937@sha256:0493d282a3e210a3f95d98326f3e2e2c6b151b13830a9fbdb03ff52d1f60354e AS build
+FROM registry.access.redhat.com/hi/nodejs:26.15.0-builder-1796947102@sha256:ea72ededc5b1ea07a55509a6fc9d1cc047cb5f5cef5f999149cca5a02e1560d1 AS build
 ENV NPM_CONFIG_PREFIX=/tmp/npm-global PATH=/tmp/npm-global/bin:$PATH
 WORKDIR /app
 RUN npm install --global pnpm@11.0.7
@@ -18,7 +18,7 @@ COPY --chown=65532:0 packages/i18n packages/i18n
 RUN pnpm --dir apps/web build
 RUN pnpm --filter @simple-strike/web deploy --legacy --prod /app/prod
 
-FROM registry.access.redhat.com/hi/nodejs:24.18.0-1784114937@sha256:c0fd66cf088af1c6f122bcdbbf5d701ffea303fe84ebb23575ac75edde625113
+FROM registry.access.redhat.com/hi/nodejs:26.15.0-fips-builder-1796947102@sha256:6dd107580c536882e850150c40fc84cd0589e4f39e43336c049e5009fb2fea95
 ENV NODE_ENV=production SIMPLE_STRIKE_APP_ENV=production HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=build --chown=65532:0 /app/prod ./
