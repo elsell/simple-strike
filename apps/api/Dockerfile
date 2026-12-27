@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
-FROM registry.access.redhat.com/hi/go:1.26.9-builder-1792219929@sha256:b4e44ef2280aace1a866614567ab6b373a4f92a971283246e74d64ae5b056c79 AS build
+FROM registry.access.redhat.com/hi/go:1.27.5-builder-1798085370@sha256:7e1ee5de46eec7615da55ea1725edb8b617c756b967d372dfb31db96df55233b AS build
 WORKDIR /src
 COPY apps/api/go.mod apps/api/go.sum* ./
 RUN go mod download
